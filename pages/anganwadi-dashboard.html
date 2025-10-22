@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChotaSuraksha - Anganwadi Dashboard</title>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+</head>
+<body>
+  <body>
+  <script>
+    // Protect this page
+    if (localStorage.getItem("role") !== "anganwadi") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <h1>Anganwadi Dashboard</h1>
+  <p>Welcome, Anganwadi worker! Here you can manage children’s records.</p>
+  <!-- Add anganwadi dashboard content here -->
+</body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">ChotaSuraksha</div>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="anganwadi-dashboard.html" class="active">Anganwadi Dashboard</a>
+      <a href="logout.html" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Dashboard Container -->
+  <div class="dashboard-container">
+    <h1 class="main-heading">🏫 Anganwadi Workers Dashboard</h1>
+
+    <!-- Overview Cards -->
+    <section class="overview">
+      <h2 class="section-heading">📊 Vaccination Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h2 id="total-children">--</h2>
+          <p>Total Children</p>
+        </div>
+        <div class="card">
+          <h2 id="upcoming-vaccines">--</h2>
+          <p>Upcoming Vaccinations</p>
+        </div>
+        <div class="card">
+          <h2 id="missed-vaccines">--</h2>
+          <p>Missed Vaccinations</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Suggestion -->
+    <div class="ai-tip" id="ai-suggestion">
+      💡 Loading suggestions...
+    </div>
+
+    <!-- Children Records -->
+    <section class="records">
+      <h2 class="section-heading">📑 Children Vaccination Records</h2>
+      <div class="child-records" id="child-records">
+        <!-- JS will inject child cards here -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 ChotaSuraksha. All rights reserved.</p>
+  </footer>
+
+  <!-- Connect the correct JS file -->
+  <script src="../script/anganwadi.js"></script>
+</body>
+</html>

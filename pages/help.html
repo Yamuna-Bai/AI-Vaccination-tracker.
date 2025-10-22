@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChotaSuraksha - Help</title>
+  <link rel="stylesheet" href="../css/help.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">ChotaSuraksha</div>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="parent-dashboard.html">Parent Dashboard</a>
+      <a href="anganwadi-dashboard.html">Anganwadi Dashboard</a>
+      <a href="vaccine-schedule.html">Schedule</a>
+      <a href="help.html" class="active">Help</a>
+      <a href="logout.html" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Help Content -->
+  <div class="dashboard-container">
+    <h1 class="main-heading">❓ Help & Support</h1>
+    <p class="center-text">
+      Need assistance? Here are some resources to guide you.
+    </p>
+
+    
+
+    <!-- Chatbot Section -->
+    <div class="chatbot-container">
+      <h2>🤖 Ask ChotaSuraksha Assistant</h2>
+      <div id="chat-window" class="chat-window">
+        <div class="bot-message">Hello! I’m your ChotaSuraksha Assistant. Ask me about vaccines, schedules, or how to use this site.</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your question here..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 ChotaSuraksha. All rights reserved.</p>
+  </footer>
+
+  <!-- Chatbot Script -->
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const chatWindow = document.getElementById("chat-window");
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      // Show user message
+      const userMsg = document.createElement("div");
+      userMsg.className = "user-message";
+      userMsg.textContent = userText;
+      chatWindow.appendChild(userMsg);
+
+      // Bot reply (simple demo logic)
+      const botMsg = document.createElement("div");
+      botMsg.className = "bot-message";
+
+      if (userText.toLowerCase().includes("schedule")) {
+        botMsg.textContent = "📅 You can view the full vaccination schedule on the Schedule page.";
+      } else if (userText.toLowerCase().includes("contact")) {
+        botMsg.textContent = "📞 You can reach your local Anganwadi worker or email support@chotasureksha.org.";
+      } else if (userText.toLowerCase().includes("hello")) {
+        botMsg.textContent = "👋 Hello! How can I help you today?";
+      } else if (userText.toLowerCase().includes("bcg")) {
+        botMsg.textContent = "💉 BCG is given at birth to protect against tuberculosis.";
+      } else if (userText.toLowerCase().includes("mmr")) {
+        botMsg.textContent = "💉 MMR protects against measles, mumps, and rubella. First dose at 9 months, booster at 15 months.";
+      } else {
+        botMsg.textContent = "🤔 I’m still learning! Try asking about 'schedule', 'contact', 'BCG', or 'MMR'.";
+      }
+
+      chatWindow.appendChild(botMsg);
+
+      // Auto-scroll
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      // Clear input
+      input.value = "";
+    }
+  </script>
+</body>
+</html>

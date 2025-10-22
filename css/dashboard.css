@@ -1,0 +1,257 @@
+/* Reset and base styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e6f0fa, #f9fcff);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #0f7ae5;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  color: #0f7ae5;
+  border-bottom: 2px solid #0f7ae5;
+}
+
+/* Dashboard Section */
+.dashboard {
+  padding: 40px;
+  text-align: center;
+}
+
+.dashboard h1 {
+  font-size: 28px;
+  color: #0f7ae5;
+  margin-bottom: 10px;
+}
+
+.dashboard p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* Card for child info */
+.card {
+  background: #fff;
+  padding: 30px;
+  margin: 0 auto;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.card h3 {
+  color: #0f7ae5;
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+/* Buttons (if needed) */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #0f7ae5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  text-decoration: none;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0c5fb8;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #f1f1f1;
+  font-size: 14px;
+  color: #555;
+}
+.reminder-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centers it */
+  background: hsl(357, 88%, 48%);
+  color: #fff;
+  padding: 24px 32px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  font-size: 18px;
+  font-weight: 600;
+  z-index: 9999;
+  animation: popIn 0.6s ease-out;
+}
+
+/* Animation for popping effect */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.close-btn {
+  float: right;
+  font-size: 22px;
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.vaccine-card {
+  padding: 20px;
+  margin: 10px auto;
+  max-width: 500px;
+  border-radius: 10px;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.vaccine-card.completed {
+  background: #e0f7e9;
+  color: #2e7d32;
+  border-left: 6px solid #2e7d32;
+}
+.vaccine-card.due {
+  background: #fff3e0;
+  color: #ef6c00;
+  border-left: 6px solid #ef6c00;
+}
+.child-summary {
+  background: #f0f4ff;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: 20px auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.child-summary h3 {
+  color: #0f7ae5;
+}
+.suggestion {
+  margin-top: 10px;
+  color: #388e3c;
+  font-weight: bold;
+}
+/* Overview cards */
+.cards {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.card {
+  flex: 1;
+  background: #d8ccd2;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Vaccine status styles */
+.vaccine-card {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.vaccine-card.completed {
+  background-color: #e6f9e6;   /* light green */
+  color: #1a7a1a;              /* dark green text */
+  border: 1px solid #1a7a1a;
+}
+
+.vaccine-card.due {
+  background-color: #fff3e6;   /* light orange */
+  color: #b35900;              /* dark orange text */
+  border: 1px solid #b35900;
+}
+
+.vaccine-card.missed {
+  background-color: #ffe6e6;   /* light red */
+  color: #b30000;              /* dark red text */
+  border: 1px solid #b30000;
+}
+
+/* Child record cards */
+.child-records .card {
+  margin-bottom: 1rem;
+  background: #ffffff;
+  border-left: 5px solid #0077cc;
+}
+.timeline {
+  border-left: 3px solid #0078d7;
+  margin: 2rem 0;
+  padding-left: 1rem;
+}
+.timeline-item {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 6px;
+  background: #f9f9f9;
+  position: relative;
+}
+.timeline-item::before {
+  content: "●";
+  position: absolute;
+  left: -12px;
+  color: #0078d7;
+  font-size: 1.2rem;
+}
+.timeline-item.completed { background: #e6f9e6; border-left: 5px solid #1a7a1a; }
+.timeline-item.upcoming { background: #fff3e6; border-left: 5px solid #b35900; }

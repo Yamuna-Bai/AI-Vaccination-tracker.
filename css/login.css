@@ -1,0 +1,120 @@
+/* Layout */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9fbff;
+}
+
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left Section */
+.login-form {
+  flex: 1;
+  background: #fff;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.brand .logo {
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+}
+
+.brand h1 {
+  font-size: 1.8rem;
+  color: #222;
+}
+
+h2 {
+  color: #0078d7;
+  margin-bottom: 20px;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #005fa3;
+}
+
+.signup-link {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.signup-link a {
+  color: #0078d7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Right Section */
+.login-illustration {
+  flex: 1;
+  background: #f0f6ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-bg {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e6f0ff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.circle-bg img.circle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-wrapper {
+    flex-direction: column;
+  }
+  .login-illustration {
+    padding: 20px;
+  }
+  .circle-bg {
+    width: 250px;
+    height: 250px;
+  }
+}

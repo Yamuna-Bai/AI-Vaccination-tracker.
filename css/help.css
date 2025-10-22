@@ -1,0 +1,148 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f9fafc;
+  color: #333;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #0078d7;
+  color: white;
+}
+.navbar .nav-links a {
+  color: white;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+.navbar .nav-links a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.help-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+.help-container h1 {
+  color: #0078d7;
+  margin-bottom: 0.5rem;
+}
+.help-container .intro {
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.schemes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.scheme-card {
+  flex: 1 1 250px;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.scheme-card h3 {
+  margin-top: 0;
+  color: #0078d7;
+}
+.scheme-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #0078d7;
+  font-weight: bold;
+  text-decoration: none;
+}
+.scheme-card a:hover {
+  text-decoration: underline;
+}
+
+.faq details {
+  margin-bottom: 1rem;
+  background: #fff;
+  padding: 0.8rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   Chatbot Styles
+   ========================= */
+
+.chatbot-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 2px solid #0078d7;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.chat-window {
+  height: 250px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bot-message,
+.user-message {
+  margin: 0.5rem 0;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  max-width: 80%;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.bot-message {
+  background: #e6f0ff;
+  align-self: flex-start;
+  color: #003366;
+}
+
+.user-message {
+  background: #d1f7d6;
+  align-self: flex-end;
+  text-align: right;
+  color: #004d1a;
+}
+
+.chat-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.chat-input button {
+  padding: 0.6rem 1rem;
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.chat-input button:hover {
+  background: #005a9e;
+}

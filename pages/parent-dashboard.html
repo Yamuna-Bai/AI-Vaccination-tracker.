@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Dashboard - ChotaSuraksha</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  
+  <script>
+  if (localStorage.getItem("role") !== "parent") {
+    window.location.href = "login.html";
+  }
+</script>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">ChotaSuraksha</div>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="parent-dashboard.html" class="active">Parent Dashboard</a>
+      <a href="anganwadi-dashboard.html">Anganwadi Dashboard</a>
+      <a href="vaccine-schedule.html">Vaccine Schedule</a>
+      <a href="help.html">Help</a>
+      <a href="logout.html" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <section class="dashboard">
+    <h1>Welcome to the Parent Dashboard</h1>
+    <p>Here you can view your child’s vaccination status, upcoming reminders, and schedule.</p>
+
+    <!-- Example content -->
+    <div class="card">
+      <h3>Child: Ravi</h3>
+      <p>Next Vaccine: DPT Booster</p>
+      <p>Due Date: 25 Oct 2025</p>
+    </div>
+  </section>
+  <div class="reminder-popup">
+  <span class="close-btn" onclick="this.parentElement.style.display='none';">×</span>
+  💉 Upcoming: DPT Booster for Yamuna on 25 Oct
+</div>
+<!-- 🔔 Notification Sound + Banner Setup -->
+
+<!-- 1. Audio element (using a free hosted chime sound) -->
+<audio id="notifySound" 
+       src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" 
+       preload="auto"></audio>
+
+<style>
+  .notification-banner {
+    background: #e63946;
+    color: #fff;
+    padding: 12px 20px;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    animation: slideDown 0.4s ease;
+  }
+  .notification-banner .close-btn { cursor: pointer; opacity: 0.9; }
+  @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+</style>
+
+<script>
+  function showNotification(message, icon = "💉") {
+    // Remove existing banner
+    const existing = document.querySelector(".notification-banner");
+    if (existing) existing.remove();
+
+    // Create banner
+    const banner = document.createElement("div");
+    banner.className = "notification-banner";
+    banner.innerHTML = `
+      <span>${icon} ${message}</span>
+      <span class="close-btn" onclick="this.parentElement.remove()">✖</span>
+    `;
+    document.body.appendChild(banner);
+
+    // Play sound
+    const sound = document.getElementById("notifySound");
+    if (sound) {
+      sound.currentTime = 0;
+      sound.play().catch(() => {
+        console.log("Sound will play after first user interaction.");
+      });
+    }
+
+    // Auto-dismiss after 6 seconds
+    setTimeout(() => banner.remove(), 6000);
+  }
+
+  // Example: trigger demo notification on load
+  document.addEventListener("DOMContentLoaded", () => {
+    showNotification("Upcoming: DPT Booster for Yamuna on 25 Oct.", "💉");
+  });
+</script>
+<div class="vaccine-card completed">
+  ✅ Polio — Completed on 15 Aug
+</div>
+
+<div class="vaccine-card due">
+  ⏳ DPT Booster — Due on 25 Oct
+</div>
+<div class="child-summary">
+  <h3>Child: Ravi</h3>
+  <p>Age: 2 years 3 months</p>
+  <p>Weight: 11.2 kg</p>
+  <p class="suggestion">✅ Healthy weight range. Keep up the good nutrition!</p>
+</div>
+<!-- Doctor Check-Up Schedule Section -->
+<section class="doctor-schedule">
+  <h2>Doctor Check‑Up Schedule 🩺</h2>
+  <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse: collapse; text-align:left;">
+    <thead style="background:#f2f2f2;">
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody id="doctorScheduleTable">
+      <!-- Filled dynamically -->
+    </tbody>
+  </table>
+</section>
+
+<script>
+  // Sample doctor schedule data
+  const doctorSchedule = [
+    { date: "2025-10-25", time: "10:00 AM", doctor: "Dr. Meena", purpose: "General Check‑up" },
+    { date: "2025-10-28", time: "2:00 PM", doctor: "Dr. Arjun", purpose: "Vaccination Camp" },
+    { date: "2025-11-02", time: "11:30 AM", doctor: "Dr. Kavya", purpose: "Nutrition & Growth" }
+  ];
+
+  // Render schedule into table
+  function displayDoctorSchedule() {
+    const table = document.getElementById("doctorScheduleTable");
+    table.innerHTML = "";
+    doctorSchedule.forEach(item => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${item.date}</td>
+        <td>${item.time}</td>
+        <td>${item.doctor}</td>
+        <td>${item.purpose}</td>
+      `;
+      table.appendChild(row);
+    });
+  }
+
+  displayDoctorSchedule();
+</script>
+  <footer>
+    <p>&copy; 2025 ChotaSuraksha. All rights reserved.</p>
+  </footer>
+</body>
+</html>

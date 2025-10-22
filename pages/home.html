@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChotaSuraksha - Home</title>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  
+  <style>
+    .demo-btn-container {
+  text-align: center;   /* center horizontally */
+  margin-top: 2rem;     /* space above */
+  margin-bottom: 1rem;  /* space before footer */
+}
+
+.btn-tiny {
+  padding: 0.2rem 0.4rem;   /* very small padding */
+  font-size: 0.7rem;        /* tiny text */
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.btn-tiny:hover {
+  background: #005a9e;
+}
+   
+    
+    .btn:hover { background: #005a9e; }
+
+    #toast {
+      visibility: hidden;
+      min-width: 280px;
+      margin-left: -140px;
+      background-color: #333;
+      color: #fff;
+      text-align: left;
+      border-radius: 6px;
+      padding: 1rem;
+      position: fixed;
+      z-index: 1000;
+      left: 50%;
+      bottom: 30px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    #toast.show {
+      visibility: visible;
+      animation: fadein 0.5s, fadeout 0.5s 4s;
+    }
+    @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+    @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+    .dashboard-container {
+  display: flex;
+  justify-content: space-around; /* spread them evenly */
+  flex-wrap: wrap;               /* allow wrapping on small screens */
+  gap: 20px;                     /* spacing between cards */
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+
+.dashboard-card {
+  flex: 1 1 200px;               /* grow, shrink, min width */
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  background: #eef6ff;
+  transform: translateY(-5px);
+}
+.dashboard-card {
+  flex: 1 1 200px;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+  
+  /* 👇 remove link styles */
+  text-decoration: none;   /* removes underline */
+  color: #000;             /* sets text color to black */
+  display: block;
+}
+
+.dashboard-card:hover {
+  background: #eef6ff;
+  transform: translateY(-5px);
+  cursor: pointer;
+  text-decoration: none;   /* make sure underline doesn’t reappear */
+  color: #000;             /* keep text black on hover */
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">ChotaSuraksha</div>
+    <div class="nav-links">
+      <a href="home.html" class="active">Home</a>
+      <a href="parent-dashboard.html">Parent Dashboard</a>
+      <a href="anganwadi-dashboard.html">Anganwadi Dashboard</a>
+      <a href="vaccine-schedule.html">Schedule</a>
+      <a href="help.html">Help</a>
+      <a href="food-status.html">Food Status</a>
+      <a href="logout.html" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="dashboard-container" style="text-align:center; padding:3rem 1rem;">
+    <h1 class="main-heading">👶 Welcome to ChotaSuraksha</h1>
+    <p style="max-width:600px; margin:1rem auto; font-size:1.2rem;">
+      A caring platform to track child vaccinations, support Anganwadi workers, 
+      and empower parents with timely reminders and guidance.
+    </p>
+
+    <div style="text-align:center; margin:2rem;">
+      <label for="dob">Child's DOB:</label>
+      <input type="date" id="dob" />
+      <button onclick="showReminder()" class="btn">Generate Reminder</button>
+    </div>
+    
+
+   
+    <div id="toast"></div>
+
+    <audio id="notify-sound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+
+    <div class="dashboard-container">
+  <a href="parent-dashboard.html" class="dashboard-card">
+    👨‍👩‍👧 Parent Dashboard<br>
+    <small>Track your child's vaccination progress</small>
+  </a>
+
+  <a href="anganwadi-dashboard.html" class="dashboard-card">
+    📋 Anganwadi Dashboard<br>
+    <small>Manage records and monitor community health</small>
+  </a>
+
+  <a href="vaccine-schedule.html" class="dashboard-card">
+    📅 Schedule<br>
+    <small>Plan vaccination timelines</small>
+  </a>
+
+  <a href="help.html" class="dashboard-card">
+    ❓ Help<br>
+    <small>Find support and guidance</small>
+  </a>
+</div>
+  
+
+  <footer>
+    <p>&copy; 2025 ChotaSuraksha. All rights reserved.</p>
+  </footer>
+  
+
+  <!-- Local Reminder Script -->
+  <script>
+    function showReminder() {
+      const dobInput = document.getElementById("dob").value;
+      if (!dobInput) { alert("Please enter a birth date"); return; }
+
+      const dob = new Date(dobInput);
+      const dueDate = new Date(dob);
+      dueDate.setMonth(dueDate.getMonth() + 9);
+
+      const templates = [
+        `💉 Reminder: Your child’s MMR vaccine is due on ${dueDate.toLocaleDateString("en-IN")}.`,
+        `⏰ Don’t forget! Vaccine due on ${dueDate.toLocaleDateString("en-IN")}.`,
+        `📅 Upcoming vaccine: MMR scheduled for ${dueDate.toLocaleDateString("en-IN")}.`
+      ];
+
+      const message = templates[Math.floor(Math.random() * templates.length)];
+      const toast = document.getElementById("toast");
+      toast.innerText = message;
+      toast.className = "show";
+      document.getElementById("notify-sound").play();
+      setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 5000);
+    }
+  </script>
+
+  <!-- Firebase Push Notification Setup -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+    import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-messaging.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBQYhIlZWowId0sEHnHENnJqdN1uraIWg8",
+      authDomain: "chotasuraksha.firebaseapp.com",
+      projectId: "chotasuraksha",
+      storageBucket: "chotasuraksha.firebasestorage.app",
+      messagingSenderId: "267899713531",
+      appId: "1:267899713531:web:2bb880ed6199721a2cfd5e",
+      measurementId: "G-37LHY7QJPY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const messaging = getMessaging(app);
+
+    async function requestPermission() {
+      const permission = await Notification.requestPermission();
+      if (permission === "granted") {
+        const reg = await navigator.serviceWorker.register('../firebase-messaging-sw.js');
+        const token = await getToken(messaging, {
+          vapidKey: "BAz9RSB4amTDe9Rv-DMFSRJwwECMDpalDwKNNc62HIW--ZCIIXC1cQ6ILOEashyZZJ4BwiFyskI7iILxmED6u0k",
+          serviceWorkerRegistration: reg
+        });
+        console.log("FCM Token:", token);
+        alert("Push Notifications enabled! Token captured.");
+      } else {
+        alert("Notifications blocked.");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.createElement("button");
+      btn.textContent = "Enable Push Notifications";
+      btn.className = "btn";
+      btn.onclick = requestPermission;
+      document.body.appendChild(btn);
+
+      // ✅ Final combined onMessage handler
+      onMessage(messaging, (payload) => {
+        // System notification
+        const n = new Notification(payload.notification.title, {
+          body: payload.notification.body,
+          icon: "assets/round.png"
+        });
+
+        // Toast with sound
+        const toast = document.getElementById("toast");
+        toast.innerText = payload.notification.body;
+        toast.className = "show";
+        document.getElementById("notify-sound").play();
+        setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 5000);
+
+        // Play sound again if user clicks the system notification
+        n.onclick = () => {
+          document.getElementById("notify-sound").play();
+        };
+      });
+    });
+ 
+
+  </script>
+  
+
+
+  
+
+  
+    <!-- Offline Demo Notification Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const demoBtn = document.getElementById("demoNotification");
+      if (demoBtn) {
+        demoBtn.addEventListener("click", () => {
+          if (Notification.permission === "granted") {
+            new Notification("💉 Vaccine Reminder", {
+              body: "Your child's vaccine is due tomorrow!",
+              icon: "assets/round.png"
+            });
+          } else {
+            Notification.requestPermission().then(permission => {
+              if (permission === "granted") {
+                new Notification("💉 Vaccine Reminder", {
+                  body: "Your child's vaccine is due tomorrow!",
+                  icon: "assets/round.png"
+                });
+
+              } else {
+                alert("Notifications are blocked. Please allow them in your browser.");
+              }
+            });
+          }
+        });
+      }
+    });
+  </script>
+  <div style="text-align:center; margin-top:1rem;">
+  <button id="demoNotification" class="btn btn-small">Show Demo Notification</button>
+</div>
+
+  
+  <script src="home.js">
+
+  </script>
+
+</body>
+</html>

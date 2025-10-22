@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChotaSuraksha - Register</title>
+  <link rel="stylesheet" href="../css/register.css"/>
+</head>
+<body>
+  <div class="register-wrapper">
+    <!-- Left Section: Register Form -->
+    <div class="register-form">
+      <div class="brand">
+        <img src="../assests/round.png" alt="ChotaSuraksha Logo" class="logo"/>
+        <h1>ChotaSuraksha</h1>
+      </div>
+
+      <h2>Create Account</h2>
+      <form onsubmit="handleRegister(event)">
+        <input type="text" id="fullname" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <input type="password" id="confirm-password" placeholder="Confirm Password" required />
+        <button type="submit" class="btn-primary">REGISTER</button>
+      </form>
+
+      <p class="login-link">
+        Already have an account? <a href="login.html">Login here</a>
+      </p>
+    </div>
+
+    <!-- Right Section: Illustration -->
+    <div class="register-illustration">
+      <div class="circle-bg">
+        <img src="../assests/round.png" alt="Illustration" class="circle-image"/>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleRegister(event) {
+      event.preventDefault();
+      const fullname = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirmPassword = document.getElementById("confirm-password").value.trim();
+
+      if (fullname && email && password && confirmPassword) {
+        if (password === confirmPassword) {
+          alert("✅ Registration successful! Redirecting to Login...");
+          window.location.href = "login.html";
+        } else {
+          alert("❌ Passwords do not match.");
+        }
+      } else {
+        alert("❌ Please fill in all fields.");
+      }
+    }
+  </script>
+</body>
+</html>

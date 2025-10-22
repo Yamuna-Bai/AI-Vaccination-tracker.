@@ -1,0 +1,167 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #f9fafb;
+  color: hsl(357, 90%, 47%);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e6eef7;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0f7ae5;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #2dc93ae1;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0f7ae5;
+  border-bottom: 2px solid #0f7ae5;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #e6f0fa, #f9fcff);
+}
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  color: hsl(224, 28%, 92%);
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+  color: #334155;
+}
+.hero .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #0f7ae5;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.hero .btn:hover {
+  background: #0c5bb5;
+}
+
+/* Dashboard Preview */
+.dashboard-preview {
+  padding: 50px 20px;
+  background: #fff;
+}
+.dashboard-preview h2 {
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+.card {
+  background: #f1f5f9;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.card h3 {
+  margin-bottom: 10px;
+  color: #0f7ae5;
+}
+
+/* Vaccine Schedule */
+.schedule {
+  padding: 50px 20px;
+}
+.schedule h2 {
+  margin-bottom: 20px;
+}
+.schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.schedule th, .schedule td {
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  text-align: left;
+}
+.schedule th {
+  background: #0f7ae5;
+  color: #fff;
+}
+
+/* Help Section */
+.help {
+  padding: 50px 20px;
+  background: #f9fafb;
+}
+.help h2 {
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+.help h3 {
+  margin-top: 15px;
+  color: #0f7ae5;
+}
+.help p {
+  margin-bottom: 10px;
+  color: #334155;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0f7ae5;
+  color: #fff;
+  margin-top: 40px;
+}
+body {
+  background: lightyellow;
+}
+.dashboard-container {
+  display: flex;
+  justify-content: space-around; /* space between cards */
+  flex-wrap: wrap; /* allows wrapping on smaller screens */
+  margin: 20px 0;
+}
+
+.dashboard-card {
+  flex: 1 1 200px; /* grow, shrink, min width */
+  margin: 10px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-weight: 600;
+}

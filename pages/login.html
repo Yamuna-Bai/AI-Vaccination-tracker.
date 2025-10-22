@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChotaSuraksha - Login</title>
+  <link rel="stylesheet" href="../css/login.css"/>
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- Left Section: Login Form -->
+    <div class="login-form">
+      <div class="brand">
+        <img src="../assests/round.png" alt="ChotaSuraksha Logo" class="logo"/>
+        <h1>ChotaSuraksha</h1>
+      </div>
+
+      <h2>Login Now</h2>
+      <form onsubmit="handleLogin(event)">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+
+        <!-- Extra field for Anganwadi workers -->
+        <input type="text" id="anganwadiCode" placeholder="Anganwadi Code (only for workers)" />
+
+        <button type="submit" class="btn-primary">LOGIN</button>
+      </form>
+
+      <p class="signup-link">
+        I don’t have an account? <a href="register.html">Register Now</a>
+      </p>
+    </div>
+
+    <!-- Right Section: Illustration -->
+    <div class="login-illustration">
+      <div class="circle-bg">
+        <img src="../assests/round.png" alt="Illustration" class="circle-image"/>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const anganwadiCode = document.getElementById("anganwadiCode").value.trim();
+
+      if (email && password) {
+        let role = "parent"; // default role
+
+        // If Anganwadi code is entered and correct, set role to anganwadi
+        if (anganwadiCode === "ANGAN123") { // <-- your secret code
+          role = "anganwadi";
+        }
+
+        // Save role in localStorage
+        localStorage.setItem("role", role);
+
+        alert("✅ Login successful! Redirecting...");
+
+        // Redirect based on role
+        if (role === "parent") {
+          window.location.href = "parent-dashboard.html";
+        } else if (role === "anganwadi") {
+          window.location.href = "anganwadi-dashboard.html";
+        }
+      } else {
+        alert("❌ Please enter valid credentials.");
+      }
+    }
+  </script>
+</body>
+</html>
